@@ -66,3 +66,12 @@ branch `main` و المجلد `/ (root)`.
 ## التوقيع و المفاتيح
 
 ما كاين حتى شي مفتاح، لا توكن، لا ملف توقيع ف هاد المجلد. ما تحطش هنا حتى شي حاجة سرية.
+
+## Posters
+
+Poster images are fetched from TMDB by TMDB id at build time, resized to 224x336
+WebP and committed under `assets/posters/`. Nothing is hotlinked; the page makes
+no third-party requests.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+Years come from Wikidata, anime data from AniList, watch history from a Showly export.
