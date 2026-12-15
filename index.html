@@ -80,7 +80,6 @@ body{
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  min-height:100dvh;
   overflow-x:clip;
   padding-block:max(1.25rem,env(safe-area-inset-top)) max(1.5rem,env(safe-area-inset-bottom));
   padding-inline:max(1.15rem,env(safe-area-inset-left)) max(1.15rem,env(safe-area-inset-right));
@@ -93,7 +92,7 @@ body{
   outline-offset:3px;
   border-radius:6px;
 }
-.wrap{width:100%;max-width:33rem;margin-inline:auto;display:flex;flex-direction:column;min-height:calc(100dvh - 3rem)}
+.wrap{width:100%;max-width:33rem;margin-inline:auto}
 .skip{position:absolute;inset-inline-start:-9999px}
 .skip:focus{inset-inline-start:1rem;top:1rem;z-index:9;background:var(--paper);padding:.6rem 1rem;border:1px solid var(--line);border-radius:8px}
 
@@ -172,7 +171,7 @@ body{
 [dir="ltr"] .row:hover .go{transform:translateX(.25rem)}
 
 /* ── 6. التذييل ───────────────────────────────────────────────── */
-footer{margin-block-start:auto;padding-block-start:2rem}
+footer{padding-block-start:2rem}
 .acts{display:flex;flex-wrap:wrap;gap:.6rem}
 .acts button{
   font:inherit;font-size:.85rem;font-weight:500;color:var(--ink-2);
