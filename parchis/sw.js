@@ -1,6 +1,6 @@
 /* بارشيسي — offline cache */
-var CACHE = 'parchis-v1';
-var FILES = ['./', 'index.html', 'app.css', 'app.js', 'engine.js', 'manifest.webmanifest',
+var CACHE = 'parchis-v2';
+var FILES = ['./', 'index.html', 'app.css', 'app.js', 'engine.js', 'sfx.js', 'manifest.webmanifest',
   'assets/abd-elrady-pro-400.woff2', 'assets/abd-elrady-pro-700.woff2', 'assets/icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

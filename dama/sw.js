@@ -1,5 +1,5 @@
 /* الضامة — offline cache */
-var CACHE = 'dama-v1';
+var CACHE = 'dama-v2';
 var FILES = ['./', 'index.html', 'app.css', 'app.js', 'engine.js', 'sfx.js', 'manifest.webmanifest',
   'assets/abd-elrady-pro-400.woff2', 'assets/abd-elrady-pro-700.woff2', 'assets/icon.png'];
 self.addEventListener('install', function (e) {
