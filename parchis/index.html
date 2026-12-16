@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="dark">
 <title>بارشيسي</title>
 <meta name="theme-color" content="#0E2A4A">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -42,6 +41,7 @@
   <section id="game" class="screen hidden">
     <header class="topbar">
       <button id="gameBack" class="icon" aria-label="رجوع">‹</button>
+      <button id="muteBtn" class="icon mute" aria-label="طفي الصوت"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 9.5h3L12 5v14l-5-4.5H4z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="w2" d="M17.8 6.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
       <div class="plates" id="plates"></div>
       <button id="gameRules" class="icon" aria-label="القواعد">؟</button>
     </header>
@@ -99,9 +99,15 @@
   </div>
 
 </main>
+<script src="sfx.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 <script>
+if (location.protocol !== 'file:') {
+  var ml = document.createElement('link');
+  ml.rel = 'manifest'; ml.href = 'manifest.webmanifest';
+  document.head.appendChild(ml);
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }

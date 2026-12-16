@@ -286,32 +286,7 @@
   }
 
   /* --------------------------------------------------------------- sound */
-  function ac() {
-    if (!audio) { var C = window.AudioContext || window.webkitAudioContext; if (C) audio = new C(); }
-    if (audio && audio.state === 'suspended') audio.resume();
-    return audio;
-  }
-  function tone(f, dur, type, gain, slide, delay) {
-    var c = ac(); if (!c) return;
-    var t0 = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t0 + dur);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(gain || 0.08, t0 + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
-  }
-  function sfx(n) {
-    if (muted) return;
-    try {
-      if (n === 'dice') { for (var i = 0; i < 6; i++) tone(200 + Math.random() * 280, 0.03, 'square', 0.03, 140, i * 0.05); tone(110, 0.1, 'sine', 0.06, 70, 0.32); }
-      else if (n === 'step') tone(620 + Math.random() * 60, 0.035, 'sine', 0.045, 520);
-      else if (n === 'eat') { tone(300, 0.18, 'sawtooth', 0.07, 70); tone(150, 0.22, 'square', 0.045, 50, 0.03); }
-      else if (n === 'home') { tone(784, 0.09, 'sine', 0.07); tone(1046, 0.15, 'sine', 0.065, null, 0.09); }
-      else if (n === 'win') { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.2, 'triangle', 0.075, null, i * 0.11); }); }
-      else if (n === 'tap') tone(440, 0.04, 'sine', 0.05, 380);
-    } catch (e) {}
-  }
+  function sfx(n) { if (window.SFX) SFX.play(n); }
 
   /* ---------------------------------------------------------------- save */
   function save() {
@@ -641,7 +616,7 @@
       });
     });
     $('start').addEventListener('click', function () {
-      sfx('tap'); ac();
+      sfx('tap'); if (window.SFX) SFX.unlock();
       var seats = pickSeats(count), k = {};
       seats.forEach(function (s) { k[s] = kinds[s] || 'ai'; });
       startGame(seats, k);

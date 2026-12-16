@@ -205,3 +205,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   color:#3A2E14;background:linear-gradient(180deg,#FFF6E2,#EFDDBA)}
 .ruleslist b{color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s !important;transition-duration:.001s !important}}
+
+/* ---------------- mute ---------------- */
+.icon.mute svg{display:block}
+.icon.mute .x{display:none}
+.icon.mute.off .w1,.icon.mute.off .w2{display:none}
+.icon.mute.off .x{display:inline}
+.icon.mute.off{opacity:.62}
