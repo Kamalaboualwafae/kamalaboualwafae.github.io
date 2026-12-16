@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>لُودو · بارشيسي</title>
+<meta name="description" content="لُودو، اللعبة الكلاسيكية: أربع قطع، زهر، ودار. مع الحاسوب ولا مع صحابك على نفس التيليفون.">
+<link rel="canonical" href="https://kamalaboualwafae.github.io/ludo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لُودو">
+<meta property="og:url" content="https://kamalaboualwafae.github.io/ludo/">
+<meta property="og:title" content="لُودو · بارشيسي">
+<meta property="og:description" content="اللعبة الكلاسيكية: أربع قطع، زهر، ودار. مع الحاسوب ولا مع صحابك.">
+<meta property="og:image" content="https://kamalaboualwafae.github.io/ludo/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kamalaboualwafae.github.io/ludo/assets/og.png">
+<meta name="theme-color" content="#0A0D16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لُودو">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/abd-elrady-pro-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/abd-elrady-pro-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- ===================== home ===================== -->
+  <section id="home" class="screen">
+    <header class="bar">
+      <div class="brand">
+        <img class="mark" src="assets/mark.png" alt="" width="30" height="30">
+        <div class="brandtext">
+          <b>لُودو</b>
+          <em>PARCHEESI</em>
+        </div>
+      </div>
+      <button id="homeSound" class="icon" aria-label="الصوت">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.6a7.5 7.5 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="hero">
+      <p class="kicker">اللعبة الكلاسيكية</p>
+      <h1>لُودو<span>بارشيسي</span></h1>
+      <p class="tag">أربع قطع، زهر، ودار. اللي كيوصل بسبع ديالو قبل الجميع كيربح.</p>
+    </div>
+
+    <button id="resume" class="resume hidden">
+      <span class="rz">كمّل اللعبة</span>
+      <span class="rs" id="resumeSub">عندك لعبة ناقصة</span>
+    </button>
+
+    <div class="field">
+      <div class="flabel"><span>شحال من لاعب</span><em>PLAYERS</em></div>
+      <div class="seg" id="countSeg">
+        <button data-count="2">2</button>
+        <button data-count="3">3</button>
+        <button data-count="4" class="on">4</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel"><span>شكون كيلعب</span><em>SEATS</em></div>
+      <ul class="seats" id="seatList"></ul>
+    </div>
+
+    <button id="start" class="primary">بدا اللعب</button>
+
+    <footer class="foot">
+      <button id="homeRules" class="link">القواعد</button>
+      <span class="dot"></span>
+      <span class="ver">v1.0</span>
+    </footer>
+  </section>
+
+  <!-- ===================== game ===================== -->
+  <section id="game" class="screen hidden">
+    <header class="bar">
+      <button id="gameBack" class="icon" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="brand small">
+        <img class="mark" src="assets/mark.png" alt="" width="24" height="24">
+        <div class="brandtext"><b>لُودو</b></div>
+      </div>
+      <div class="barActions">
+        <button id="gameRules" class="icon" aria-label="القواعد"><span class="q">؟</span></button>
+        <button id="gameSound" class="icon" aria-label="الصوت">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.6a7.5 7.5 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="table">
+      <div class="chiprow" id="chipsTop" dir="ltr"></div>
+      <div class="boardwrap">
+        <div class="board" id="board">
+          <div class="tokens" id="tokens"></div>
+        </div>
+      </div>
+      <div class="chiprow" id="chipsBot" dir="ltr"></div>
+    </div>
+
+    <div class="deck">
+      <div class="deckrow">
+        <button id="dice" class="dice" aria-label="دق الزهر">
+          <span class="face" data-face="1">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+        <div class="status">
+          <b id="statusTitle">دورك</b>
+          <span id="statusSub">دق الزهر</span>
+        </div>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </section>
+
+  <!-- ===================== win ===================== -->
+  <div id="win" class="overlay hidden">
+    <div class="wincard">
+      <div class="wring"><img src="assets/mark.png" alt="" width="44" height="44"></div>
+      <p class="kicker" id="winKicker">اللعبة سالات</p>
+      <h2 id="winTitle">ربحتي</h2>
+      <p class="wsub" id="winSub">أربع قطع فـ الدار</p>
+      <div class="wstats" id="winStats"></div>
+      <button id="againBtn" class="primary">لعبة جديدة</button>
+      <button id="winHome" class="link wide">الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- ===================== rules ===================== -->
+  <div id="rules" class="sheet hidden">
+    <div class="sheetcard">
+      <header class="sheethead">
+        <b>القواعد</b>
+        <button id="rulesClose" class="icon" aria-label="سد">✕</button>
+      </header>
+      <div class="sheetbody">
+        <ol class="ruleslist">
+          <li><b>الهدف:</b> كل واحد عندو 4 قطع فـ الحوش ديالو. اللي كيوصلهم كاملين للدار قبل الجميع كيربح.</li>
+          <li><b>الخروج:</b> خاصك <b>6</b> باش تخرج قطعة من الحوش، وكتحطها فـ خانة الخروج ديالك. الـ6 كتعطيك دور زايد.</li>
+          <li><b>الطريق:</b> القطع كتمشي مع عقارب الساعة على 52 خانة، ومن بعد كدخل للعمود ديالك (5 خانات) ومنها للدار.</li>
+          <li><b>الكلا:</b> إلا حلّيتي فـ خانة فيها قطعة ديال الخصم، كترجعها للحوش ديالو وكتربح دور زايد. إلا كانو جوج ولا كثر فـ نفس الخانة (وماشي خانة آمنة) كيرجعو كاملين.</li>
+          <li><b>الخانات الآمنة:</b> 8 خانات: خانة الخروج ديال كل لاعب + 4 نجمات. فـ هاد الخانات ما كاينش كلا، وتقدر تجمع قطعك فيها.</li>
+          <li><b>الدار:</b> خاصك رقم <b>بالضبط</b> باش تدخل القطعة للدار. إلا كان الرقم كبر من اللي باقي، القطعة ما كتحركش.</li>
+          <li><b>تلاتة ستات:</b> إلا جاتك 6 تلاتة مورا بعضهم، الدور كيدوز بلا حركة.</li>
+          <li><b>دور زايد:</b> الـ6، والكلا، والدخول للدار، كل واحد فيهم كيعطيك دور زايد (مرة وحدة فـ الدور).</li>
+          <li><b>بلا حركة:</b> إلا ما عندكش حتى حركة بالرقم اللي جاك، الدور كيدوز.</li>
+        </ol>
+        <p class="rulesnote">هاد القواعد هي ديال لودو الكلاسيكي (بحال Ludo King). فـ بارشيسي الأمريكي كاينين قواعد أخرى (جوج زهر، وحاجز بجوج قطع) — هنا مشينا مع النسخة اللي كيلعبوها الناس بزاف.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
