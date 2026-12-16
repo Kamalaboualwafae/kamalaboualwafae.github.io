@@ -1,0 +1,18 @@
+{
+  "name": "بارشيسي",
+  "short_name": "بارشيسي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E2A4A",
+  "theme_color": "#0E2A4A",
+  "description": "بارشيسي بالدارجة: جوج نرود، 5 كتخرج القطعة، الحواجز والبيوت الآمنة.",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

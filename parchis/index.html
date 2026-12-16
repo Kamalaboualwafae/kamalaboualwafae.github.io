@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>بارشيسي</title>
+<meta name="theme-color" content="#0E2A4A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ===================== home ===================== -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <h1>بارشيسي</h1>
+      <p class="tag">جوج نرود، 5 كتخرج القطعة، واللي كيوصل 4 قطع للدار كيربح.</p>
+    </div>
+
+    <div class="field">
+      <div class="flabel"><span>شحال من لاعب</span></div>
+      <div class="seg" id="countSeg">
+        <button data-count="2">2</button>
+        <button data-count="3">3</button>
+        <button data-count="4" class="on">4</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel"><span>شكون كيلعب</span></div>
+      <ul class="seats" id="seatList"></ul>
+    </div>
+
+    <button id="start" class="primary">بدا اللعب</button>
+    <div class="foot"><button id="homeRules" class="link">القواعد</button></div>
+  </section>
+
+  <!-- ===================== game ===================== -->
+  <section id="game" class="screen hidden">
+    <header class="topbar">
+      <button id="gameBack" class="icon" aria-label="رجوع">‹</button>
+      <div class="plates" id="plates"></div>
+      <button id="gameRules" class="icon" aria-label="القواعد">؟</button>
+    </header>
+
+    <div class="banner" id="banner"><span class="bdot" id="bannerDot"></span><b id="bannerName">دورك</b><em id="bannerHint">دق الزهر</em></div>
+
+    <div class="boardwrap">
+      <div class="board" id="board"><div class="tokens" id="tokens"></div></div>
+    </div>
+
+    <div class="deck">
+      <div class="status">
+        <b id="statusTitle">دورك</b>
+        <span id="statusSub">دق الزهر</span>
+      </div>
+      <div class="dicebox">
+        <button id="die1" class="die" aria-label="الزهر 1"><span class="face" data-face="1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+        <button id="die2" class="die" aria-label="الزهر 2"><span class="face" data-face="1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+        <button id="sumBtn" class="sum hidden">المجموع <b id="sumVal">0</b></button>
+      </div>
+    </div>
+    <button id="rollBtn" class="rollbtn hidden">دق الزهر</button>
+    <div class="hint" id="hint"></div>
+  </section>
+
+  <!-- ===================== win ===================== -->
+  <div id="win" class="overlay hidden">
+    <div class="wincard">
+      <div class="wmedal" id="winMedal"></div>
+      <h2 id="winTitle">ربحتي!</h2>
+      <p id="winSub">أربع قطع فـ الدار</p>
+      <button id="againBtn" class="primary">لعبة جديدة</button>
+      <button id="winHome" class="link">الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- ===================== rules ===================== -->
+  <div id="rules" class="sheet hidden">
+    <div class="sheetcard">
+      <header class="sheethead"><b>القواعد</b><button id="rulesClose" class="icon">✕</button></header>
+      <div class="sheetbody">
+        <ol class="ruleslist">
+          <li><b>الهدف:</b> كل لاعب عندو 4 قطع فـ البلاصة ديالو. اللي كيوصلهم كاملين للدار (المثلث اللي فـ الوسط) كيربح.</li>
+          <li><b>الخروج:</b> كتدق جوج نرود. إلا جاك <b>5</b> فـ واحد منهم، كتخرج بيه قطعة من البلاصة لخانة الخروج ديالك.</li>
+          <li><b>الطريق:</b> 68 خانة، كتمشي عكس عقارب الساعة، ومن بعد كدخل للعمود ديالك (7 خانات) ومنها للدار.</li>
+          <li><b>الجوج نرود:</b> تقدر تحرك قطعتين (كل زهر بوحدو) ولا تحرك قطعة وحدة بالمجموع.</li>
+          <li><b>الكلا:</b> إلا حلّيتي فـ خانة فيها قطعة ديال الخصم، كترجعها لبلاصتها، وكتزيد <b>20 خانة</b> بالقطعة اللي كلات.</li>
+          <li><b>الحاجز:</b> جوج قطع ديالك فـ نفس الخانة كيديرو حاجز، الخصم ما كيدوزش منو.</li>
+          <li><b>الخانات الآمنة:</b> 8 خانات (خانات الخروج + 4 خانات رمادية): ما كاينش فيها كلا.</li>
+          <li><b>الدار:</b> خاصك رقم بالضبط باش تدخل القطعة. إلا فات، ما كتحركش.</li>
+          <li><b>الزهر المتساوي:</b> إلا جاك جوج نرود بحال بحال، كتعاود تدق من جديد.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
